@@ -55,3 +55,14 @@ export class ApiError extends Error {
     this.status = status;
   }
 }
+
+export interface EnergySource {
+  fuel: string;
+  perc: number;
+}
+
+export interface DailyMix {
+  date: string; 
+  averageMix: EnergySource[];
+  cleanEnergyPercent: number;
+}

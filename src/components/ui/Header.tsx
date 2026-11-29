@@ -1,14 +1,26 @@
 import type { ReactNode } from 'react';
+import { useLondonClock } from '../../hooks/useLondonClock';
+import { HeaderNav } from './HeaderNav';
 
-interface Props {
-  children?: ReactNode;
-}
+export function Header({ children }: { children?: ReactNode }) {
+  const time = useLondonClock();
 
-export function Header({ children }: Props) {
   return (
-    <header data-click-away-ignore className="pointer-events-auto absolute left-1/2 top-1 z-[1200] flex h-14 w-full max-w-5xl -translate-x-1/2 items-center justify-between rounded-2xl bg-[#24235e]/50 backdrop-blur-xs border-2 border-[#24235e]/20 px-6 text-white shadow-lg">
-      <span className="font-heading text-lg font-extrabold uppercase">EV Charge London</span>
-      {children}
+    <header
+      data-click-away-ignore
+      className="fixed inset-x-0 top-0 z-[1200] bg-linear-to-b from-black/40 to-transparent px-4 pt-1 text-white">
+      <div className="mx-auto grid max-w-6xl grid-cols-3 items-center border-b border-line pb-3">
+        <span className="justify-self-start font-heading text-lg font-extrabold uppercase">
+          EV Charge London
+        </span>
+        <span className="hidden justify-self-center whitespace-nowrap font-heading text-md sm:block">
+          London time: {time}
+        </span>
+        <div className="flex items-center justify-self-end gap-6">
+          <HeaderNav />
+          {children}
+        </div>
+      </div>
     </header>
   );
 }

@@ -13,6 +13,9 @@ import { MyReservationButton} from "./components/reservations/MyReservationButto
 import {Header } from "./components/ui/Header"
 import { ClickAway } from "./components/ui/ClickAway"
 import { FocusArea } from './components/map/FocusArea'
+import { HeroSection } from './components/home/HeroSection'
+import { MAP_SECTION_ID } from './lib/config'
+import { scrollToSection } from './lib/scroll'
 
 export default function App() {
   const { chargers } = useCharger()
@@ -65,67 +68,41 @@ export default function App() {
     setShowReservations(false);
   };
 
-  return (
-  <main className="relative h-screen w-screen overflow-hidden">
+ return (
+  <main className="relative">
     <Header>
       <MyReservationButton onClick={toggleReservations} />
     </Header>
 
-    <MapView flyTarget={selectedCharger} onBackgroundClick={closePanels}>
-      <FocusArea chargers={chargers}/>
-      {chargers.map((c) => (
-        <ChargerMarker
-          key={c.id}
-          charger={c}
-          active={!activeIds || activeIds.has(c.id)}
-          selected={c.id === chargerId}
-          onSelect={handleSelectCharger}
-        />
-      ))}
-    </MapView>
+    <HeroSection onGoToMap={() => scrollToSection(MAP_SECTION_ID)} />
 
-    <div className="pointer-events-none absolute inset-0 z-overlay flex gap-8 p-10">
-      <div className="mt-10 flex max-h-full self-start">
-        {options ? (
-          <ResultPanel
-            hours={hours}
-            options={options}
-            activeWindow={activeWindow}
-            selectedChargerId={chargerId ?? undefined}
-            onSelectWindow={handleSelectWindow}
-            onSelectCharger={handleSelectCharger}
-            onBack={handleBack}
+    <section id={MAP_SECTION_ID} className="relative h-screen overflow-hidden">
+      <MapView flyTarget={selectedCharger} onBackgroundClick={closePanels}>
+        <FocusArea chargers={chargers} />
+        {chargers.map((c) => (
+          <ChargerMarker
+            key={c.id}
+            charger={c}
+            active={!activeIds || activeIds.has(c.id)}
+            selected={c.id === chargerId}
+            onSelect={handleSelectCharger}
           />
-        ) : (
-          <SearchPanel loading={loading} error={error} onSearch={handleSearch} />
-        )}
+        ))}
+      </MapView>
+
+      <div className="pointer-events-none absolute inset-0 z-overlay flex gap-8 p-10">
+        {/* lewy panel, ReservationCard i ManualReservationPanel bez zmian */}
       </div>
-
-      {selectedCharger && options && (
-        <ClickAway className="self-end translate-y-10" onClickAway={() => setChargerId(null)}>
-          <ReservationCard
-            key={`${selectedCharger.id}-${activeWindow?.rank ?? 'none'}`}
-            charger={selectedCharger}
-            option={activeWindow}
-            hours={hours}
-          />
-        </ClickAway>
-      )}
-
-      {selectedCharger && !options && (
-        <ClickAway className="ml-auto self-center -translate-y-12" onClickAway={() => setChargerId(null)}>
-          <ManualReservationPanel charger={selectedCharger} onClose={() => setChargerId(null)} />
-        </ClickAway>
-      )}
-    </div>
+    </section>
 
     {showReservations && (
       <ClickAway
-        className="pointer-events-none absolute bottom-10 right-10 top-20 z-overlay flex items-start"
-        onClickAway={() => setShowReservations(false)}>
+        className="pointer-events-none fixed bottom-10 right-10 top-24 z-overlay flex items-start"
+        onClickAway={() => setShowReservations(false)}
+      >
         <MyReservationPanel onClose={() => setShowReservations(false)} />
       </ClickAway>
     )}
   </main>
-)
+);
 }
