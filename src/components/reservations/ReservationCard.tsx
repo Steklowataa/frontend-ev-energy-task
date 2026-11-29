@@ -17,7 +17,7 @@ export function ReservationCard({ charger, option, hours }: Props) {
   };
 
   return (
-    <GlassPanel className="relative flex w-booking flex-col items-center gap-3 p-5 text-center ">
+    <GlassPanel className="relative flex w-booking flex-col items-center gap-3 p-5 text-center">
       <DirectionButton charger={charger} className="absolute right-4 top-4" />
 
       <h3 className="text-xl font-semibold">{charger.name}</h3>

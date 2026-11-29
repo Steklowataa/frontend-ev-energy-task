@@ -16,8 +16,7 @@ export function WindowTab({ options, activeRank, onSelect }: Props) {
           type="button"
           onClick={() => onSelect(o.rank)}
           className={`flex items-center justify-between rounded-card border px-4 py-2 text-left text-sm transition ${
-            o.rank === activeRank ? 'border-white border-2  bg-white/40 font-semibold' : 'border-panel-edge bg-white/30 hover:bg-white/15'
-          }`}>
+            o.rank === activeRank ? 'border-white border-2  bg-[#9BE7B0]/80 font-semibold' : 'border-panel-edge bg-[#9BE7B0]/30 hover:bg-[#9BE7B0]/55'}`}>
           <span>
             {o.rank}. {formatRange(o.from, o.to)}
           </span>

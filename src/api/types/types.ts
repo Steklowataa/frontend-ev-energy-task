@@ -25,6 +25,19 @@ export interface CreateReservationRequest {
   hours: number;
 }
 
+export interface Reservation {
+  id: number;
+  chargerId: number;
+  chargerName: string;
+  chargerLocation: string;
+  chargerLatitude: number;
+  chargerLongitude: number;
+  chargerSpeed: number;
+  from: string;
+  to: string;
+  cancelled: boolean;
+}
+
 export interface BestOption extends ChargingWindow {             
   availableChargers: Charger[]; 
 }
@@ -32,4 +45,13 @@ export interface BestOption extends ChargingWindow {
 export interface OccupiedSlot {
   from: string;
   to: string;
+}
+
+export class ApiError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
 }

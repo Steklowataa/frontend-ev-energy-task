@@ -10,3 +10,5 @@ export const PANEL_WIDTH_PX = 352;
 export const ANCHOR_OFFSET_PX = 44; // odległość panelu od środka pinu
 export const ANCHOR_EDGE_PX = 12;   // minimalny odstęp od krawędzi mapy
 export const ANCHOR_LIFT_PX = 60;
+export const CLUSTER_RADIUS_KM = 5
+export const INITIAL_FOCUS_PADDING: [number, number] = [450, 80]; // lewy margines na panel wyszukiwania, górny na nagłówek
