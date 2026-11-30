@@ -71,6 +71,7 @@ Układ zaprojektowany osobno dla telefonów (Tailwind mobile-first, desktop pod 
 - mała karta ładowarki na mapie, a przycisk "Zarezerwuj" bez wybranego terminu otwiera formularz jako okno modalne z zablokowanym przewijaniem strony,
 - wysokości liczone w `dvh`, żeby pasek adresu przeglądarki nie psuł układu.
 ### Wygląd i kod
+Link do Figmy: https://www.figma.com/design/UztqdIuZ00QQs7Zj6klWEq/Untitled?node-id=0-1&t=z1GCJfQ7W2HQbqwH-1
 - Tło paneli jest moją inspiracją panelami słonecznymi 🥰🥰🥰 zrobione w czystym CSS (siatka, fioletowe poświaty i rozmycie), jako jedno utility Tailwinda, bez grafik.
 - Zmienne projektu w jednym miejscu (kolory, fonty Orbitron i Inter, promienie, cienie, animacje).
 - Małe komponenty wielokrotnego użytku (`GlassPanel`, `Button`, `Tabs`, `ClickAway`, `FormField` i inne), logika w hookach i w `lib/`, wywołania API w `api/`.
