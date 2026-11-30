@@ -31,7 +31,6 @@
     "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^29.1.1",
     "lightningcss": "^1.33.0",
-    "lightningcss-darwin-arm64": "^1.33.0",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
