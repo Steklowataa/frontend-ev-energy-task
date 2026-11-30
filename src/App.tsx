@@ -94,14 +94,14 @@ export default function App() {
         className="relative flex min-h-dvh flex-col gap-3 bg-solar-section px-4 pb-4 pt-[4.5rem] md:block md:h-dvh md:min-h-0 md:overflow-hidden md:bg-transparent md:bg-none md:p-0">
         <div className="relative order-2 aspect-square w-full overflow-hidden rounded-card border border-panel-edge shadow-panel md:absolute md:inset-0 md:order-none md:aspect-auto md:w-auto md:rounded-none md:border-0 md:shadow-none">          <MapView flyTarget={selectedCharger} onBackgroundClick={closePanels}>
             <FocusArea chargers={chargers} />
-            {chargers.map((c) => (
-              <ChargerMarker
-                key={c.id}
-                charger={c}
-                active={!activeIds || activeIds.has(c.id)}
-                selected={c.id === chargerId}
-                onSelect={handleSelectCharger}
-              />
+            {chargers.map((c, i) => (
+               <ChargerMarker
+                  key={c.id}
+                  charger={c}
+                  index={i}
+                  active={!activeIds || activeIds.has(c.id)}
+                  selected={c.id === chargerId}
+                  onSelect={handleSelectCharger}/>
             ))}
           </MapView>
           {isMobile && selectedCharger && !manualOpen && (

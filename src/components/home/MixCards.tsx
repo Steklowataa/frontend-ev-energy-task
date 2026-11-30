@@ -3,6 +3,7 @@ import { DAY_LABELS } from '../../lib/energy';
 import { Button } from '../ui/Button';
 import { GlassPanel } from '../ui/GlassPanel';
 import { DayMixCard } from './DayMixCard';
+import { SkeletonDayMixCard } from './SkeletonDayMixCard';
 
 const GRID = 'flex w-full flex-col items-center gap-3 md:w-auto md:flex-row md:items-stretch md:gap-2 md:grid-cols-3';
 
@@ -13,7 +14,7 @@ export function MixCards() {
     return (
       <div className={GRID}>
         {DAY_LABELS.map((label) => (
-          <GlassPanel key={label} className="h-24 w-full max-w-sm animate-pulse md:h-80 md:w-auto md:max-w-none" />
+          <SkeletonDayMixCard key={label} />
         ))}
       </div>
     );
@@ -31,7 +32,13 @@ export function MixCards() {
   return (
     <div className={GRID}>
       {days.map((mix, i) => (
-        <DayMixCard key={mix.date} label={DAY_LABELS[i] ?? mix.date} mix={mix} />
+        <div
+          key={mix.date}
+          className="relative w-full animate-fade-up md:w-auto"
+          style={{ zIndex: days.length - i, animationDelay: `${i * 100}ms` }}
+        >
+          <DayMixCard label={DAY_LABELS[i] ?? mix.date} mix={mix} />
+        </div>
       ))}
     </div>
   );
