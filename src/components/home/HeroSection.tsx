@@ -3,7 +3,7 @@ import { ENERGY_SECTION_ID } from '../../lib/config';
 import { CleanEnergyNote } from './CleanEnergyNote';
 import { MixCards } from './MixCards';
 
-export function HeroSection({ onGoToMap }: { onGoToMap: () => void }) {
+export function HeroSection() {
   return (
     <section
       id={ENERGY_SECTION_ID}

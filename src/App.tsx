@@ -15,7 +15,6 @@ import { ClickAway } from './components/ui/ClickAway'
 import { FocusArea } from './components/map/FocusArea'
 import { HeroSection } from './components/home/HeroSection'
 import { MAP_SECTION_ID } from './lib/config'
-import { scrollToSection } from './lib/scroll'
 import  { useMediaQuery }  from './hooks/useMediaQuery'
 import { useLockBodyScroll } from './hooks/useLockBodyScroll'
 
@@ -87,7 +86,7 @@ export default function App() {
         <MyReservationButton onClick={toggleReservations} />
       </Header>
 
-      <HeroSection onGoToMap={() => scrollToSection(MAP_SECTION_ID)} />
+      <HeroSection />
 
       <section
         id={MAP_SECTION_ID}
