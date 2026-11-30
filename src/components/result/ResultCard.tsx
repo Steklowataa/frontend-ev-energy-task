@@ -19,17 +19,16 @@ export function ResultCard({ charger, window, selected, onSelect }: Props) {
       tabIndex={0}
       onClick={select}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && select()}
-      className={`flex cursor-pointer justify-between gap-4 rounded-card border bg-surface p-4 text-ink transition ${
+      className={`flex w-full cursor-pointer justify-between gap-2 rounded-card border bg-surface p-3 text-ink transition md:gap-4 md:p-4 ${
         selected ? 'border-primary ring-2 ring-primary' : 'border-panel-edge'
-      }`}
-    >
-      <div className="flex min-w-0 flex-col gap-1">
-        <p className="text-xs">{formatRange(window.from, window.to)}</p>
-        <h3 className="text-lg font-semibold">{charger.name}</h3>
-        <p className="text-sm text-muted">Tempo ładowania: {charger.speed} kW</p>
-        <p className="mt-2 text-xs font-semibold">{charger.location}</p>
+      }`}>
+      <div className="flex min-w-0 flex-col gap-0.5 text-left md:gap-1">
+        <p className="text-[11px] md:text-xs">{formatRange(window.from, window.to)}</p>
+        <h3 className="truncate text-sm font-semibold md:text-lg">{charger.name}</h3>
+        <p className="text-xs text-muted md:text-sm">Tempo ładowania: {charger.speed} kW</p>
+        <p className="mt-1 text-[11px] font-semibold md:mt-2 md:text-xs">{charger.location}</p>
       </div>
-      <div className="flex flex-col items-end justify-between">
+      <div className="flex shrink-0 flex-col items-end justify-between">
         <CleanEnergyBadge percent={window.cleanEnergyPercent} />
         <DirectionButton charger={charger} />
       </div>

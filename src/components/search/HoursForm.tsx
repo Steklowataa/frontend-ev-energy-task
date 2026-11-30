@@ -29,18 +29,18 @@ export function HoursForm({ loading, apiError, onSubmit }: Props) {
   const error = validationError ?? apiError;
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col items-center gap-6">
-      <TextInput
-        type="number"
-        inputMode="numeric"
-        placeholder="np. 2"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-      />
-      {error && <p className="text-sm text-danger">{error}</p>}
-      <Button className= "mt-10" type="submit" disabled={loading}>
-        {loading ? 'Szukam…' : 'Wyszukaj'}
-      </Button>
-    </form>
+        <form onSubmit={handleSubmit} className="flex w-full flex-col items-center gap-3 md:gap-6">
+          <TextInput
+            type="number"
+            inputMode="numeric"
+            placeholder="np. 2"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+          />
+          {error && <p className="text-xs text-danger md:text-sm">{error}</p>}
+          <Button type="submit" disabled={loading}>
+            {loading ? 'Szukam…' : 'Wyszukaj'}
+          </Button>
+        </form>
   );
 }

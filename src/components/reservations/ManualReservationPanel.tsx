@@ -41,7 +41,7 @@ export function ManualReservationPanel({ charger, onClose }: Props) {
   };
 
   return (
-  <GlassPanel className="relative mt-14 flex max-h-[min(34rem,calc(100vh-8rem))] w-booking flex-col overflow-hidden">
+  <GlassPanel className="relative flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden md:mt-14 md:max-h-[min(34rem,calc(100vh-8rem))] md:w-booking">
     <header className="relative shrink-0 p-5 pb-3">
       <button type="button" onClick={onClose} aria-label="Zamknij" className="absolute right-3 top-3">
         <X size={18} />
