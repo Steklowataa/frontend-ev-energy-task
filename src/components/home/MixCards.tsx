@@ -4,7 +4,7 @@ import { Button } from '../ui/Button';
 import { GlassPanel } from '../ui/GlassPanel';
 import { DayMixCard } from './DayMixCard';
 
-const GRID = 'flex flex-row gap-2 md:grid-cols-3';
+const GRID = 'flex w-full flex-col items-center gap-3 md:w-auto md:flex-row md:items-stretch md:gap-2 md:grid-cols-3';
 
 export function MixCards() {
   const { days, loading, error, reload } = useGenerationMix();
@@ -13,7 +13,7 @@ export function MixCards() {
     return (
       <div className={GRID}>
         {DAY_LABELS.map((label) => (
-          <GlassPanel key={label} className="h-80 animate-pulse" />
+          <GlassPanel key={label} className="h-24 w-full max-w-sm animate-pulse md:h-80 md:w-auto md:max-w-none" />
         ))}
       </div>
     );
@@ -29,7 +29,7 @@ export function MixCards() {
   }
 
   return (
-    <div className={GRID} >
+    <div className={GRID}>
       {days.map((mix, i) => (
         <DayMixCard key={mix.date} label={DAY_LABELS[i] ?? mix.date} mix={mix} />
       ))}

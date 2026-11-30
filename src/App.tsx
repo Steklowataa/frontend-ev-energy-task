@@ -69,14 +69,14 @@ export default function App() {
   };
 
  return (
-  <main className="relative">
+  <main className="relative overflow-x-clip">
     <Header>
       <MyReservationButton onClick={toggleReservations} />
     </Header>
 
     <HeroSection onGoToMap={() => scrollToSection(MAP_SECTION_ID)} />
 
-    <section id={MAP_SECTION_ID} className="relative h-screen overflow-hidden">
+    <section id={MAP_SECTION_ID} className="relative h-dvh overflow-hidden">
       <MapView flyTarget={selectedCharger} onBackgroundClick={closePanels}>
         <FocusArea chargers={chargers} />
         {chargers.map((c) => (
@@ -85,21 +85,49 @@ export default function App() {
             charger={c}
             active={!activeIds || activeIds.has(c.id)}
             selected={c.id === chargerId}
-            onSelect={handleSelectCharger}
-          />
+            onSelect={handleSelectCharger} />
         ))}
       </MapView>
 
       <div className="pointer-events-none absolute inset-0 z-overlay flex gap-8 p-10">
-        {/* lewy panel, ReservationCard i ManualReservationPanel bez zmian */}
+      <div className="mt-10 flex max-h-full self-start">
+        {options ? (
+          <ResultPanel
+            hours={hours}
+            options={options}
+            activeWindow={activeWindow}
+            selectedChargerId={chargerId ?? undefined}
+            onSelectWindow={handleSelectWindow}
+            onSelectCharger={handleSelectCharger}
+            onBack={handleBack}
+          />
+        ) : (
+          <SearchPanel loading={loading} error={error} onSearch={handleSearch} />
+        )}
+      </div>
+        {selectedCharger && options && (
+          <ClickAway className="self-end translate-y-10" onClickAway={() => setChargerId(null)}>
+            <ReservationCard
+              key={`${selectedCharger.id}-${activeWindow?.rank ?? 'none'}`}
+              charger={selectedCharger}
+              option={activeWindow}
+              hours={hours}
+            />
+          </ClickAway>
+        )}
+
+        {selectedCharger && !options && (
+          <ClickAway className="ml-auto self-center -translate-y-12" onClickAway={() => setChargerId(null)}>
+            <ManualReservationPanel charger={selectedCharger} onClose={() => setChargerId(null)} />
+          </ClickAway>
+        )}
       </div>
     </section>
 
     {showReservations && (
       <ClickAway
         className="pointer-events-none fixed bottom-10 right-10 top-24 z-overlay flex items-start"
-        onClickAway={() => setShowReservations(false)}
-      >
+        onClickAway={() => setShowReservations(false)}>
         <MyReservationPanel onClose={() => setShowReservations(false)} />
       </ClickAway>
     )}

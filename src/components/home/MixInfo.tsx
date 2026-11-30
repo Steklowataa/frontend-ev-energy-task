@@ -20,7 +20,7 @@ export function MixInfo({ mix, title, className = '' }: Props) {
         <Info size={14} />
       </button>
 
-      <div className="invisible absolute left-2 top-2 z-50 translate-y-1 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+      <div className="invisible absolute right-0 top-2 z-50 translate-y-1 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 md:left-2 md:right-auto">
         <MixSourceList title={title} sources={sources} />
       </div>
     </div>

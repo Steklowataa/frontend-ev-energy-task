@@ -13,28 +13,26 @@ export function DayMixCard({ label, mix }: Props) {
   const rest = 100 - clean;
 
   return (
-    <div className="relative z-0 flex h-[340px] w-[260px] flex-col items-center gap-4 rounded-[20px] border-2 border-white/40 bg-panel-edge/20 p-5 backdrop-blur-sm transition-[z-index] hover:z-20">
+    <div className="relative flex w-full flex-col gap-2 rounded-[20px] border-2 border-white/40 bg-panel-edge/20 p-3 backdrop-blur-sm hover:z-30 focus-within:z-30 md:h-[340px] md:w-[260px] md:items-center md:gap-4 md:p-5">
       <MixInfo mix={mix} title={label} className="absolute right-3 top-3" />
 
-      <div className="text-center">
-        <span className="block text-[30px] font-extrabold leading-6 text-energy">
-          {clean}%
-        </span>
-        <span className="text-[16px] font-regular">Czysta energia</span>
+      <footer className="order-1 md:order-3 md:mb-4 md:text-center">
+        <p className="text-sm font-semibold md:text-base">{label}</p>
+        <p className="text-xs text-white/80 md:text-sm">{formatDayMonth(mix.date)}</p>
+      </footer>
+
+      <div className="order-2 flex items-baseline gap-2 md:order-1 md:block md:text-center">
+        <span className="block text-xl font-extrabold leading-none text-energy md:text-title">{clean}%</span>
+        <span className="text-sm font-regular md:-mt-1 md:block md:text-[16px]">Czysta energia</span>
       </div>
 
-      <div className="flex items-stretch gap-3">
+      <div className="order-3 flex flex-col gap-1.5 md:order-2 md:flex-row md:items-stretch md:gap-3">
         <EnergyBar clean={clean} />
-        <div className="flex flex-col justify-between text-xs">
-          <span className="mt-5">Pozostałe {rest}%</span>
-          <span className="mb-15">Czysta energia {clean}%</span>
+        <div className="flex flex-row-reverse justify-between text-[11px] md:flex-col md:text-xs">
+          <span className="md:mt-5">Pozostałe {rest}%</span>
+          <span className="md:mb-15">Czysta energia {clean}%</span>
         </div>
       </div>
-
-      <footer className="text-center">
-        <p className="font-semibold">{label}</p>
-        <p className="text-sm text-white/80">{formatDayMonth(mix.date)}</p>
-      </footer>
     </div>
   );
 }

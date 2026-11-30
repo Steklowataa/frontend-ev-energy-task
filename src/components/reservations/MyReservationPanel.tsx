@@ -17,7 +17,7 @@ export function MyReservationPanel({ onClose }: { onClose: () => void }) {
   const [tab, setTab] = useState<Tab>('list');
 
   return (
-    <GlassPanel className="relative flex max-h-[calc(100vh-5rem)] w-panel flex-col gap-4 overflow-y-auto p-6 ">
+    <GlassPanel className="relative flex max-h-[calc(100dvh-5rem)] w-panel flex-col gap-4 overflow-y-auto p-6 ">
       <button type="button" onClick={onClose} aria-label="Zamknij" className="absolute right-4 top-5 cursor-pointer">
         <X size={18} />
       </button>

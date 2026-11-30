@@ -10,9 +10,15 @@ export function MyReservationButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="pointer-events-auto cursor-pointer flex items-center gap-2 rounded-button bg-button px-4 py-2.5 text-sm font-regular text-white transition hover:brightness-110">
-      Moje rezerwacje
-      {count > 0 && <span className="rounded-full bg-white px-2 text-xs font-semibold text-primary">{count}</span>}
+      aria-label="Moje rezerwacje"
+      className="relative flex size-11 items-center justify-center gap-2 rounded-button bg-button text-sm font-medium text-white transition hover:brightness-110 md:size-auto md:px-4 md:py-2.5">
+      <span aria-hidden className="text-xl leading-none md:hidden">📅</span>
+      <span className="hidden md:inline">Moje rezerwacje</span>
+      {count > 0 && (
+        <span className="absolute -right-1 -top-1 rounded-full bg-white px-1.5 text-xs font-semibold text-primary md:static md:px-2">
+          {count}
+        </span>
+      )}
     </button>
   );
 }
