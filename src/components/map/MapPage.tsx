@@ -79,7 +79,7 @@ export function MapPage({
 
         {selectedCharger && !manualOpen && (
           <ClickAway
-            className="absolute bottom-3 right-3 z-overlay w-56 md:hidden"
+            className="pointer-events-auto absolute bottom-3 right-3 z-overlay w-56 md:hidden"
             onClickAway={onClearCharger}>
             <ReservationCard
               key={`${selectedCharger.id}-${activeWindow?.rank ?? 'none'}`}
@@ -109,7 +109,7 @@ export function MapPage({
 
         {selectedCharger && options && (
           <ClickAway
-            className="hidden self-end translate-y-10 md:block"
+            className="pointer-events-auto hidden self-end translate-y-10 md:block"
             onClickAway={onClearCharger}>
             <ReservationCard
               key={`${selectedCharger.id}-${activeWindow?.rank ?? 'none'}`}
@@ -121,7 +121,7 @@ export function MapPage({
 
         {selectedCharger && !options && (
           <ClickAway
-            className="hidden translate-y-[-3rem] self-center md:ml-auto md:block"
+            className="hidden pointer-events-auto translate-y-[-3rem] self-center md:ml-auto md:block"
             onClickAway={onClearCharger}>
             <ManualReservationPanel charger={selectedCharger} onClose={onClearCharger} />
           </ClickAway>
@@ -129,7 +129,7 @@ export function MapPage({
       </div>
 
       {isMobileManualModal && selectedCharger && (
-        <div className="fixed inset-0 z-[1300] flex items-center justify-center overscroll-contain bg-black/60 p-4 md:hidden">
+        <div className="fixed pointer-events-auto inset-0 z-[1300] flex items-center justify-center overscroll-contain bg-black/60 p-4 md:hidden">
           <ClickAway className="w-full max-w-sm" onClickAway={onCloseManual}>
             <ManualReservationPanel charger={selectedCharger} onClose={onCloseManual} />
           </ClickAway>
