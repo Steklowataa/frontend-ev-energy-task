@@ -52,7 +52,7 @@ export function ManualReservationPanel({ charger, onClose }: Props) {
 
     <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pb-5">
       <FormField label="Dzień (czas londyński)">
-        <DatePicker value={date} onChange={setDate} />
+        <DatePicker date={date} onChange={setDate} />
       </FormField>
 
       <FormField label="Czas ładowania">

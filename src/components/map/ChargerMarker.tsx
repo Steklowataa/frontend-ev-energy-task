@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { divIcon } from 'leaflet';
+import { divIcon, type Marker as LeafletMarker } from 'leaflet';
 import { Marker } from 'react-leaflet';
 import type { Charger } from '../../api/types/types';
+import { CHARGER_MARKER_STAGGER_MS } from '../../lib/config';
 import { ChargerPin } from './ChargerPin';
-import type { Marker as LeafletMarker } from 'leaflet';
 
 interface Props {
   charger: Charger;
@@ -14,16 +14,8 @@ interface Props {
   index: number;
 }
 
-export function ChargerMarker({
-  charger,
-  active,
-  selected,
-  onSelect,
-  index,
-}: Props) {
-  const icon = useMemo(
-    () =>
-      divIcon({
+export function ChargerMarker({ charger, active, selected, onSelect, index}: Props) {
+  const icon = useMemo( () => divIcon({
         html: renderToStaticMarkup(
           <ChargerPin active={active} selected={selected} />
         ),
@@ -44,7 +36,7 @@ export function ChargerMarker({
           const el = (e.target as LeafletMarker).getElement();
           if (!el) return;
 
-          el.style.setProperty('--marker-delay', `${index * 80}ms`);
+          el.style.setProperty('--marker-delay', `${index * CHARGER_MARKER_STAGGER_MS}ms`);
           el.classList.add('animate-marker-in');
         },
       }}

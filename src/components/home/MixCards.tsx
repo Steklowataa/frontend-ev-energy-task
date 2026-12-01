@@ -1,4 +1,5 @@
 import { useGenerationMix } from '../../hooks/useGenerationMix';
+import { MIX_CARD_STAGGER_MS } from '../../lib/config';
 import { DAY_LABELS } from '../../lib/energy';
 import { Button } from '../ui/Button';
 import { GlassPanel } from '../ui/GlassPanel';
@@ -35,8 +36,7 @@ export function MixCards() {
         <div
           key={mix.date}
           className="relative w-full animate-fade-up md:w-auto"
-          style={{ zIndex: days.length - i, animationDelay: `${i * 100}ms` }}
-        >
+          style={{ zIndex: days.length - i, animationDelay: `${i * MIX_CARD_STAGGER_MS}ms` }}>
           <DayMixCard label={DAY_LABELS[i] ?? mix.date} mix={mix} />
         </div>
       ))}
