@@ -53,7 +53,7 @@ VITE_API_URL=http://localhost:5121
 - Przycisk otwierający lokalizację ładowarki w Google Maps.
 - Animacje wejścia znaczników i panelu wyszukiwania (z wyłączeniem przy ustawieniu systemowym "ogranicz ruch").
 ### Rezerwacje
-- Formularz ręcznej rezerwacji dla dowolnego terminu: własny kalendarz (bez dodatkowej biblioteki), wybór czasu 1-6 godzin i godziny startu co 30 minut. Godziny zajęte lub z przeszłości w ogóle się nie wyświetlają, a pod listą widać pełny termin.
+- Formularz ręcznej rezerwacji dla dowolnego terminu: własny kalendarz (bez dodatkowej biblioteki, ze wspólną siatką miesiąca MonthGrid), wybór czasu 1-6 godzin i godziny startu co 30 minut. Godziny zajęte lub z przeszłości w ogóle się nie wyświetlają, a pod listą widać pełny termin.
 - Anulowanie w dwóch krokach ("Anuluj rezerwację", potem "Na pewno?"), żeby nie anulować przypadkiem.
 - Lista rezerwacji: dwie najbliższe na wierzchu, a pozostałe nadchodzące i historia po rozwinięciu. Statusy: nadchodząca, trwa, zakończona, anulowana.
 - Kalendarz z kropkami przy dniach z rezerwacjami. Rezerwacja przez północ pojawia się w obu dniach, a po kliknięciu dnia widać jego rezerwacje.
@@ -79,9 +79,10 @@ Link do Figmy: https://www.figma.com/design/UztqdIuZ00QQs7Zj6klWEq/Untitled?node
 ### Testy
 Vitest i React Testing Library, w `src/test`:
 - logika: konwersja czasu londyńskiego (zima i lato), wolne godziny z uwzględnieniem zajętych terminów, statusy i dni pokryte przez rezerwację (także przez północ), wyszukiwanie skupiska ładowarek, etykiety źródeł energii,
-- klient API: komunikaty błędów, brak sieci, nagłówek `X-Client-Id`,
+- klient API: mapowanie kodów błędów z backendu na polskie komunikaty, brak sieci, nagłówek `X-Client-Id`,
 - komponenty: walidacja formularza godzin, anulowanie rezerwacji z potwierdzeniem i błędem, karta miksu energetycznego.
 ## Obsługa błędów
+Backend zwraca kody błędów po angielsku (np. slot_taken, start_in_past, invalid_hours, charger_not_found, reservation_not_found, reservation_finished, upstream_unavailable), które src/api/client.ts mapuje na polskie komunikaty (MESSAGES_BY_CODE), z fallbackiem na kody statusu HTTP.
  
 | Sytuacja | Komunikat |
 |---|---|
